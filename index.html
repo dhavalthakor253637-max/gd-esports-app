@@ -1176,6 +1176,8 @@ cs:["Clash Squad: sirf is match ke set format (2v2/4v4) ke hisaab se khelein.","
 lw:["Lone Wolf: 1v1 duel — sirf allowed weapons use karein.","Round start se pehle bahar nikalna loss maana jayega.",...RULES_COMMON],
 fm:["Full Map: team/solo format match details ke hisaab se.","Kill + rank ke hisaab se prize calculate hoga.",...RULES_COMMON]
 };
+const IMG={};
+function imgKey(m){return 'img_'+m.replace(/[^A-Za-z0-9]+/g,'_')}
 const RULE_NAMES={cs:'Clash Squad',lw:'Lone Wolf',fm:'Full Map'};
 const RULES_DEFAULT=JSON.parse(JSON.stringify(RULES));
 /* Firestore se live rules (collection "rules", docs cs/lw/fm, field text) */
@@ -1186,11 +1188,13 @@ const RULES_DEFAULT=JSON.parse(JSON.stringify(RULES));
       if(!u)return;
       col.onSnapshot(snap=>{
         snap.forEach(d=>{const x=d.data()||{};
+          if(d.id.indexOf('img_')===0){const m=allModes().find(n=>imgKey(n)===d.id);if(m){if(x.data)IMG[m]=x.data;else delete IMG[m]}return}
           if(RULES_DEFAULT[d.id]!==undefined){
             const arr=String(x.text||'').split('\n').map(v=>v.trim()).filter(Boolean);
             RULES[d.id]=arr.length?arr:RULES_DEFAULT[d.id];
           }});
-        const p=document.getElementById('adminTitle');
+        try{renderModeGrid()}catch(e){}
+        if(typeof adminTab!=='undefined'&&adminTab==='pics'&&document.getElementById('admin').classList.contains('active'))renderPicsTab();
         if(typeof adminTab!=='undefined'&&adminTab==='rules'&&document.getElementById('admin').classList.contains('active')&&!document.activeElement.classList.contains('rtxt'))renderRulesTab();
       },e=>{});
     });
@@ -1220,10 +1224,41 @@ async function saveRules(k){
 }
 const _raRules=renderAdmin;
 renderAdmin=function(){ if(adminTab==='rules')renderRulesTab(); else _raRules(); };
-(function(){const g=document.getElementById('adminTabs');if(g&&!g.querySelector('[data-tab=rules]')){const b=document.createElement('button');b.dataset.tab='rules';b.style.gridColumn='1/-1';b.setAttribute('onclick',"adminOpen('rules')");b.innerHTML='📜<br><b>Edit Rules</b>';g.appendChild(b)}})();
+/* ---------- Section pictures ---------- */
+const _rmg=renderModeGrid;
+renderModeGrid=function(){_rmg();document.querySelectorAll('#modeGrid .mode-tile').forEach(b=>{const m=((b.getAttribute('onclick')||'').match(/filterMode\('(.*)'\)/)||[])[1];const i=b.querySelector('.tile-img');if(m&&IMG[m]&&i)i.src=IMG[m]})};
+const _cardPic=card;
+card=function(t){const h=_cardPic(t);return IMG[t.mode]?h.replace(/(<div class="game-thumb"><img alt="" src=")[^"]*/,'$1'+IMG[t.mode]):h};
+function renderPicsTab(){
+  document.getElementById('adminTitle').textContent='SECTION PICTURES';
+  document.querySelectorAll('#adminTabs [data-tab]').forEach(b=>b.style.borderColor=b.dataset.tab==='pics'?'#f12d3b':'');
+  document.getElementById('adminList').innerHTML='<p class="note">Har section ke samne "Choose Photo" dabao, gallery se photo chuno. Wo section tile aur uske match cards par dikhegi.</p>'+
+   allModes().map((m,i)=>'<div class="tournament adm-box"><h3>'+esc(m)+'</h3><div style="display:flex;gap:12px;align-items:center"><img id="pv'+i+'" src="'+(IMG[m]||ART[catKey(m)])+'" style="width:80px;height:80px;border-radius:12px;object-fit:cover;border:1px solid #333"><div style="flex:1"><input type="file" accept="image/*" id="pf'+i+'" onchange="savePic('+i+')" style="width:100%;font-size:12px"><button class="red" style="margin-top:8px;width:100%;background:#222;color:#fff" onclick="resetPic('+i+')">RESET (default photo)</button></div></div></div>').join('');
+}
+function savePic(i){
+  const m=allModes()[i],f=document.getElementById('pf'+i).files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{const im=new Image();im.onload=async()=>{
+    const S=420,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d');
+    const q=Math.min(im.width,im.height),sx=(im.width-q)/2,sy=(im.height-q)/2;x.drawImage(im,sx,sy,q,q,0,0,S,S);
+    const url=c.toDataURL('image/jpeg',.82);
+    try{await firebase.firestore().collection('rules').doc(imgKey(m)).set({data:url,mode:m,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});IMG[m]=url;document.getElementById('pv'+i).src=url;try{renderModeGrid()}catch(e){}toast(m+' ki photo save ho gayi ✅')}
+    catch(e){toast('Save fail: '+(e.code||e.message))}
+  };im.onerror=()=>toast('Photo khul nahi paayi');im.src=r.result};
+  r.readAsDataURL(f);
+}
+async function resetPic(i){
+  const m=allModes()[i];
+  try{await firebase.firestore().collection('rules').doc(imgKey(m)).set({data:'',mode:m,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});delete IMG[m];document.getElementById('pv'+i).src=ART[catKey(m)];try{renderModeGrid()}catch(e){}toast('Default photo wapas aa gayi')}
+  catch(e){toast('Reset fail: '+(e.code||e.message))}
+}
+const _raPics=renderAdmin;
+renderAdmin=function(){ if(adminTab==='pics')renderPicsTab(); else _raPics(); };
+function ensureRulesBtn(){try{const g=document.getElementById('adminTabs');if(g&&!g.querySelector('[data-tab=rules]')){const b=document.createElement('button');b.dataset.tab='rules';b.style.gridColumn='1/-1';b.setAttribute('onclick',"adminOpen('rules')");b.innerHTML='📜<br><b>Edit Rules</b>';g.appendChild(b)}if(g&&!g.querySelector('[data-tab=pics]')){const c=document.createElement('button');c.dataset.tab='pics';c.style.gridColumn='1/-1';c.setAttribute('onclick',"adminOpen('pics')");c.innerHTML='🖼️<br><b>Section Pictures</b>';g.appendChild(c)}}catch(e){}}
+ensureRulesBtn();setInterval(ensureRulesBtn,1000);
+window.GD_RULES_VERSION='rules-v3';
 const _cardRules=card;
 card=function(t){return _cardRules(t).replace('<button class="join"','<div class="t-btns"><button class="rulesbtn" onclick="showRules('+t.id+')">📜 RULES</button><button class="join"').replace('JOIN NOW</button>','JOIN NOW</button></div>')};
-if(typeof renderAll==='function')try{renderAll()}catch(e){}
 </script>
 </body>
 </html>
