@@ -1163,7 +1163,7 @@ const tl=document.querySelector('.home-topline');if(tl){tl.classList.add('topbar
 </style>
 <div class="modal" id="rulesModal"><div class="sheet"><button class="close" onclick="closeModal('rulesModal')">✕</button><h3 id="rulesTitle">📜 MATCH RULES</h3><div id="rulesSub" style="opacity:.7;font-size:13px"></div><ol id="rulesList"></ol></div></div>
 <script>
-/* ✏️ Apni rules yahan edit karein */
+/* Default rules (jab tak admin panel se save na ho) */
 const RULES_COMMON=[
 "Room ID & Password match se pehle app me milega — kisi se share na karein.",
 "Sirf registered Free Fire name/UID se hi match khelein.",
@@ -1176,6 +1176,26 @@ cs:["Clash Squad: sirf is match ke set format (2v2/4v4) ke hisaab se khelein.","
 lw:["Lone Wolf: 1v1 duel — sirf allowed weapons use karein.","Round start se pehle bahar nikalna loss maana jayega.",...RULES_COMMON],
 fm:["Full Map: team/solo format match details ke hisaab se.","Kill + rank ke hisaab se prize calculate hoga.",...RULES_COMMON]
 };
+const RULE_NAMES={cs:'Clash Squad',lw:'Lone Wolf',fm:'Full Map'};
+const RULES_DEFAULT=JSON.parse(JSON.stringify(RULES));
+/* Firestore se live rules (collection "rules", docs cs/lw/fm, field text) */
+(function(){
+  try{
+    const DBr=firebase.firestore(), col=DBr.collection('rules');
+    firebase.auth().onAuthStateChanged(u=>{
+      if(!u)return;
+      col.onSnapshot(snap=>{
+        snap.forEach(d=>{const x=d.data()||{};
+          if(RULES_DEFAULT[d.id]!==undefined){
+            const arr=String(x.text||'').split('\n').map(v=>v.trim()).filter(Boolean);
+            RULES[d.id]=arr.length?arr:RULES_DEFAULT[d.id];
+          }});
+        const p=document.getElementById('adminTitle');
+        if(typeof adminTab!=='undefined'&&adminTab==='rules'&&document.getElementById('admin').classList.contains('active')&&!document.activeElement.classList.contains('rtxt'))renderRulesTab();
+      },e=>{});
+    });
+  }catch(e){}
+})();
 function showRules(id){
   const t=tById(id);if(!t)return;
   document.getElementById('rulesTitle').textContent='📜 '+t.name+' — RULES';
@@ -1183,6 +1203,24 @@ function showRules(id){
   document.getElementById('rulesList').innerHTML=(RULES[catKey(t.mode)]||RULES_COMMON).map(r=>'<li>'+esc(r)+'</li>').join('');
   document.getElementById('rulesModal').classList.add('show');
 }
+/* ---------- Admin: Edit Rules tab ---------- */
+function renderRulesTab(){
+  document.getElementById('adminTitle').textContent='EDIT RULES';
+  document.querySelectorAll('#adminTabs [data-tab]').forEach(b=>b.style.borderColor=b.dataset.tab==='rules'?'#f12d3b':'');
+  document.getElementById('adminList').innerHTML='<p class="note">Har line = ek rule. Save dabate hi sab players ko naye rules dikhenge.</p>'+
+   ['cs','lw','fm'].map(k=>'<div class="tournament adm-box"><h3>'+RULE_NAMES[k]+' Rules</h3><textarea class="rtxt" id="rt_'+k+'" rows="9" style="width:100%;box-sizing:border-box;background:#0d0f10;color:#fff;border:1px solid #333;border-radius:10px;padding:10px;font:inherit;font-size:14px">'+esc(RULES[k].join('\n'))+'</textarea><button class="red" style="margin-top:8px;width:100%" onclick="saveRules(\''+k+'\')">SAVE '+RULE_NAMES[k].toUpperCase()+' RULES</button></div>').join('');
+}
+async function saveRules(k){
+  const v=document.getElementById('rt_'+k).value;
+  try{
+    await firebase.firestore().collection('rules').doc(k).set({text:v,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+    RULES[k]=v.split('\n').map(x=>x.trim()).filter(Boolean);
+    toast(RULE_NAMES[k]+' rules save ho gaye ✅');
+  }catch(e){toast('Save fail: '+(e.code||e.message))}
+}
+const _raRules=renderAdmin;
+renderAdmin=function(){ if(adminTab==='rules')renderRulesTab(); else _raRules(); };
+(function(){const g=document.getElementById('adminTabs');if(g&&!g.querySelector('[data-tab=rules]')){const b=document.createElement('button');b.dataset.tab='rules';b.style.gridColumn='1/-1';b.setAttribute('onclick',"adminOpen('rules')");b.innerHTML='📜<br><b>Edit Rules</b>';g.appendChild(b)}})();
 const _cardRules=card;
 card=function(t){return _cardRules(t).replace('<button class="join"','<div class="t-btns"><button class="rulesbtn" onclick="showRules('+t.id+')">📜 RULES</button><button class="join"').replace('JOIN NOW</button>','JOIN NOW</button></div>')};
 if(typeof renderAll==='function')try{renderAll()}catch(e){}
