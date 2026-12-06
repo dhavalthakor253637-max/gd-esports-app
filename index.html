@@ -738,5 +738,154 @@ const tl=document.querySelector('.home-topline');if(tl){tl.classList.add('topbar
   };
 })();
 </script>
+<script id="gd-part4-users">
+/* =====================================================================
+   PART 4 : PLAYERS (Firestore users/{uid}), PROFILE FF DETAILS, ADMIN PLAYERS LIST, BAN
+   ===================================================================== */
+(function () {
+  if (typeof firebase === 'undefined' || !firebase.apps.length) return;
+  const $ = id => document.getElementById(id), GD = window.GD, DB = firebase.firestore(), UC = DB.collection('users');
+  const TS = () => firebase.firestore.FieldValue.serverTimestamp();
+  GD.profile = null;
+  let startedFor = null, adminStarted = false, allUsers = [], armed = null, armTimer = null, q = '';
+
+  /* ---------- Step 1: create / touch users/{uid} on login ---------- */
+  async function ensureUser(u) {
+    const ref = UC.doc(u.uid);
+    try {
+      const s = await ref.get();
+      if (!s.exists) {
+        const em = (u.email || '').toLowerCase(), isPh = /@gdesports\.app$/.test(em);
+        const typed = ((($('gdName') || {}).value) || '').trim().replace(/\s+/g, ' ');
+        const prov = (u.providerData && u.providerData[0] && u.providerData[0].providerId) || 'password';
+        await ref.set({
+          name: (u.displayName || typed || '').slice(0, 30),
+          email: isPh ? '' : em,
+          phone: isPh ? em.split('@')[0] : '',
+          ffUid: '', ffName: '',
+          banned: false,
+          provider: prov,
+          joinedAt: TS(), lastLogin: TS()
+        });
+      } else {
+        ref.update({ lastLogin: TS() }).catch(() => {});
+      }
+    } catch (x) { toast('Player record save fail: ' + (x.code || x.message)) }
+  }
+
+  /* ---------- Step 2: profile <-> Firestore ---------- */
+  function banUI() {
+    const p = GD.profile, b = $('gdBanBar');
+    if (p && p.banned) {
+      if (!b) {
+        const d = document.createElement('div');
+        d.id = 'gdBanBar';
+        d.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:50;background:#a80f1d;color:#fff;font-size:12px;font-weight:800;text-align:center;padding:8px 10px';
+        d.textContent = '🚫 Aapka account ban hai. Tournament join nahi kar sakte. Admin se contact karo.';
+        document.body.appendChild(d);
+      }
+    } else if (b) b.remove();
+  }
+  function applyProfile() {
+    const p = GD.profile; if (!p) return;
+    const nm = p.ffName || p.name; if (nm) GD.setName(nm);
+    const e = $('profileUidText'); if (e) e.textContent = p.ffUid || 'Not added';
+    banUI();
+  }
+  async function startUser(u) {
+    if (startedFor === u.uid) return;
+    startedFor = u.uid;
+    await ensureUser(u);
+    UC.doc(u.uid).onSnapshot(s => { GD.profile = s.exists ? s.data() : null; applyProfile() }, x => toast('Profile load fail: ' + (x.code || x.message)));
+    if (GD.isAdmin) startAdmin();
+  }
+  const _ou = GD.onUser;
+  GD.onUser = u => { _ou(u); if (u) startUser(u) };
+  if (GD.U) startUser(GD.U);
+
+  saveProfile = async function () {
+    const n = $('playerName').value.trim().replace(/\s+/g, ' '), u = $('playerUid').value.trim();
+    if (n.length < 2) { toast('In-game name daalo (kam se kam 2 akshar)'); return }
+    if (u && !/^\d{8,12}$/.test(u)) { toast('FF UID sirf number hona chahiye (8 se 12 digit), ya khali chhod do'); return }
+    if (!GD.U) { toast('Pehle login karo'); return }
+    try {
+      await UC.doc(GD.U.uid).update({ name: n.slice(0, 30), ffName: n.slice(0, 30), ffUid: u });
+      GD.U.updateProfile({ displayName: n.slice(0, 30) }).catch(() => {});
+      $('profileEdit').classList.remove('show');
+      toast('Profile save ho gaya');
+    } catch (x) { toast('Profile save fail: ' + (x.code || x.message)) }
+  };
+
+  /* ---------- Step 3b: ban + FF details check before joining ---------- */
+  function gate() {
+    const p = GD.profile;
+    if (!GD.U) { toast('Pehle login karo'); return false }
+    if (!p) { toast('Profile load ho raha hai, thodi der ruko'); return false }
+    if (p.banned) { toast('Aapka account ban hai. Admin se contact karo.'); return false }
+    return true;
+  }
+  const _oj = openJoin; openJoin = function (name) { if (!gate()) return; _oj(name) };
+  const _gj = goJoinScreen;
+  goJoinScreen = function () {
+    if (!gate()) return;
+    _gj();
+    const p = GD.profile, ign = p && (p.ffName || p.name);
+    if (ign && joinRows.length && !joinRows[0].name) { joinRows[0].name = ign; renderJoinScreen() }
+  };
+  const _cj = confirmJoin; confirmJoin = function () { if (!gate()) return; return _cj.apply(this, arguments) };
+
+  /* ---------- Step 3: admin Players list ---------- */
+  function startAdmin() {
+    if (adminStarted) return; adminStarted = true;
+    const tabs = $('adminTabs');
+    if (tabs && !tabs.querySelector('[data-tab="users"]')) tabs.insertAdjacentHTML('beforeend', '<button data-tab="users" onclick="adminOpen(\'users\')" style="grid-column:1/-1">🧑‍🤝‍🧑<br><b>Players List (Ban / Unban)</b></button>');
+    UC.onSnapshot(s => {
+      allUsers = s.docs.map(d => ({ uid: d.id, ...d.data() }));
+      if ($('admin').classList.contains('active') && adminTab === 'users') renderUsersTab();
+    }, x => toast('Players load fail: ' + (x.code || x.message)));
+  }
+  const fmtDate = t => { try { const d = t && t.toDate ? t.toDate() : null; return d ? d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '—' } catch (e) { return '—' } };
+  const ms = t => (t && t.toMillis) ? t.toMillis() : 0;
+  function rowHtml(u) {
+    const self = GD.U && u.uid === GD.U.uid, isAdm = (u.email || '').toLowerCase() === GD.ADMIN_EMAIL.toLowerCase();
+    const contact = u.phone ? '📱 ' + u.phone : (u.email ? '✉️ ' + u.email : '—');
+    let btn = '';
+    if (!self && !isAdm) {
+      if (u.banned) btn = '<button class="redbtn" style="background:#1f7a45" onclick="gdBan(\'' + u.uid + '\',false)">UNBAN</button>';
+      else btn = '<button class="redbtn" onclick="gdBan(\'' + u.uid + '\',true)">' + (armed === u.uid ? 'TAP AGAIN' : 'BAN') + '</button>';
+    }
+    return '<div class="category-card" style="align-items:flex-start"><div style="flex:1;min-width:0"><b>' + esc(u.name || u.ffName || 'No name') + '</b>' + (u.banned ? ' <span style="color:#ff6a73;font-size:10px;font-weight:900">● BANNED</span>' : '') +
+      '<small>' + esc(contact) + '</small><small>🎮 FF UID: ' + esc(u.ffUid || '—') + ' · IGN: ' + esc(u.ffName || '—') + '</small><small>🗓 Joined: ' + fmtDate(u.joinedAt) + '</small></div>' + btn + '</div>';
+  }
+  function listHtml() {
+    const k = q.trim().toLowerCase();
+    const arr = allUsers.filter(u => !k || [u.name, u.ffName, u.ffUid, u.phone, u.email, u.uid].some(v => String(v || '').toLowerCase().includes(k))).sort((a, b) => ms(b.joinedAt) - ms(a.joinedAt));
+    return arr.length ? arr.map(rowHtml).join('') : '<div class="empty">Koi player nahi mila.</div>';
+  }
+  function renderUsersTab() {
+    $('adminTitle').textContent = 'PLAYERS';
+    document.querySelectorAll('#adminTabs [data-tab]').forEach(b => b.style.borderColor = b.dataset.tab === 'users' ? '#f12d3b' : '');
+    if (!$('uSearch')) $('adminList').innerHTML = '<input id="uSearch" placeholder="Search: naam, mobile, email, FF UID" value="' + esc(q) + '" oninput="gdUSearch(this.value)"><p class="note" id="uStats"></p><div id="uList"></div>';
+    $('uStats').textContent = 'Total players: ' + allUsers.length + ' · Banned: ' + allUsers.filter(u => u.banned).length;
+    $('uList').innerHTML = listHtml();
+  }
+  window.gdUSearch = v => { q = v; if ($('uList')) $('uList').innerHTML = listHtml() };
+  window.gdBan = async (uid, flag) => {
+    if (!GD.isAdmin) return;
+    if (flag && armed !== uid) {
+      armed = uid; clearTimeout(armTimer);
+      armTimer = setTimeout(() => { armed = null; if (adminTab === 'users' && $('uList')) $('uList').innerHTML = listHtml() }, 4000);
+      $('uList').innerHTML = listHtml(); return;
+    }
+    armed = null;
+    try {
+      await UC.doc(uid).update(flag ? { banned: true, bannedAt: TS() } : { banned: false, bannedAt: firebase.firestore.FieldValue.delete() });
+      toast(flag ? 'Player ban ho gaya' : 'Player unban ho gaya');
+    } catch (x) { toast('Fail: ' + (x.code || x.message)) }
+  };
+  const _ra = renderAdmin;
+  renderAdmin = function () { if (adminTab === 'users') renderUsersTab(); else _ra() };
+})();
+</script>
 </body>
 </html>
