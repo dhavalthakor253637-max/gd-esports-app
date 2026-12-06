@@ -1153,5 +1153,39 @@ const tl=document.querySelector('.home-topline');if(tl){tl.classList.add('topbar
   if (GD.U) start5(GD.U);
 })();
 </script>
+<style>
+.t-btns{display:flex;gap:8px;align-items:center}
+.rulesbtn{background:#150a0a;color:var(--red,#ff3b4e);border:1.5px solid var(--red,#ff3b4e);border-radius:12px;padding:12px 16px;font-weight:700;font-size:14px;letter-spacing:.5px;cursor:pointer;font-family:inherit}
+.rulesbtn:active{transform:scale(.97)}
+#rulesModal ol{margin:10px 0 0;padding-left:20px;line-height:1.6;font-size:14px}
+#rulesModal li{margin-bottom:6px}
+#rulesModal h3{margin:0 0 4px}
+</style>
+<div class="modal" id="rulesModal"><div class="sheet"><button class="close" onclick="closeModal('rulesModal')">✕</button><h3 id="rulesTitle">📜 MATCH RULES</h3><div id="rulesSub" style="opacity:.7;font-size:13px"></div><ol id="rulesList"></ol></div></div>
+<script>
+/* ✏️ Apni rules yahan edit karein */
+const RULES_COMMON=[
+"Room ID & Password match se pehle app me milega — kisi se share na karein.",
+"Sirf registered Free Fire name/UID se hi match khelein.",
+"Hacking, emulator-hack, glitch ya teaming milne par turant ban + entry fee wapas nahi.",
+"Match time par late aane wale players ki entry cancel nahi hogi.",
+"Admin ka faisla final hoga."
+];
+const RULES={
+cs:["Clash Squad: sirf is match ke set format (2v2/4v4) ke hisaab se khelein.","Character skill & gun rules room settings ke anusar.",...RULES_COMMON],
+lw:["Lone Wolf: 1v1 duel — sirf allowed weapons use karein.","Round start se pehle bahar nikalna loss maana jayega.",...RULES_COMMON],
+fm:["Full Map: team/solo format match details ke hisaab se.","Kill + rank ke hisaab se prize calculate hoga.",...RULES_COMMON]
+};
+function showRules(id){
+  const t=tById(id);if(!t)return;
+  document.getElementById('rulesTitle').textContent='📜 '+t.name+' — RULES';
+  document.getElementById('rulesSub').textContent=t.mode;
+  document.getElementById('rulesList').innerHTML=(RULES[catKey(t.mode)]||RULES_COMMON).map(r=>'<li>'+esc(r)+'</li>').join('');
+  document.getElementById('rulesModal').classList.add('show');
+}
+const _cardRules=card;
+card=function(t){return _cardRules(t).replace('<button class="join"','<div class="t-btns"><button class="rulesbtn" onclick="showRules('+t.id+')">📜 RULES</button><button class="join"').replace('JOIN NOW</button>','JOIN NOW</button></div>')};
+if(typeof renderAll==='function')try{renderAll()}catch(e){}
+</script>
 </body>
 </html>
