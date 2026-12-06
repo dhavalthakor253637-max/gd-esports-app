@@ -236,7 +236,7 @@ nav,.bottom-nav,.bottombar{backdrop-filter:blur(12px)}.nav.active{text-shadow:0 
 <header><div class="brand"><img class="logo" data-logo alt="GD" style="object-fit:contain;background:none;box-shadow:none;border-radius:0;width:48px;height:48px"><div><b>GD E-SPORTS</b><small>BATTLE • COMPETE • WIN</small></div></div><div class="header-actions"><button class="round" onclick="toast('Notifications will appear here')">♢</button><button class="round" onclick="showPage('profile')">☻</button></div></header>
 
 <section id="home" class="page active">
-<div class="home-topline"><div class="player-mini"><div class="mini-avatar">👤</div><div><b id="homePlayerName">Guest Player</b><small>GD E-SPORTS</small></div></div><div class="home-icons"><button onclick="toast('Notifications will appear here')">♧</button><button onclick="toast('Help & Support')">♧</button><button onclick="showPage('wallet')" class="home-bal">₹<span id="homeBal">0.00</span></button></div></div>
+<div class="home-topline"><div class="player-mini"><div class="mini-avatar">👤</div><div><b id="homePlayerName">Guest Player</b><small>GD E-SPORTS</small></div></div><div class="home-icons"><button onclick="toast('Notifications will appear here')">♧</button><button onclick="toast('Help & Support')">♧</button><button onclick="showPage('wallet')" class="home-bal">₹<span id="homeBal">0.00</span></button></div></div><div id="annBox"></div>
 <div class="announcement"><div class="megaphone">📢</div><div><b>Announcement</b><p>⚠️ Welcome to GD E-SPORTS! Follow official match rules and keep your screen recording ready for fair play.</p></div></div>
 <div class="home-section"><h2>IMPORTANT ❗</h2><p>Updates and Alerts</p></div>
 <div class="community-banner"><strong>GD E-SPORTS COMMUNITY</strong><span>JOIN THE COMMUNITY • GET MATCH UPDATES</span><button onclick="toast('Community link can be added in app settings')">JOIN COMMUNITY</button></div>
@@ -254,7 +254,7 @@ nav,.bottom-nav,.bottombar{backdrop-filter:blur(12px)}.nav.active{text-shadow:0 
 <div id="modeList" style="display:none;margin-top:22px"><button class="backpill" onclick="hideModes()">← Back to Match Sections</button><h2 class="subhead" id="modeTitle"></h2><p class="subcopy">Available tournaments</p><div id="modeItems"></div></div>
 </section>
 
-<section id="top" class="page"><div class="section-head" style="margin-top:8px"><h2>TOP PLAYERS</h2><span id="topLabel">OVERALL</span></div><p class="subcopy">Choose a section to see its top players.</p><div class="chips" id="topCats"></div><div class="chips" id="topModes" style="margin-top:8px"></div><div id="topList" style="margin-top:14px"></div><p class="note" style="text-align:center">Sample data plus winners declared in the demo admin panel.</p></section>
+<section id="top" class="page"><div class="section-head" style="margin-top:8px"><h2>TOP PLAYERS</h2><span id="topLabel">OVERALL</span></div><p class="subcopy">Choose a section to see its top players.</p><div class="chips" id="topCats"></div><div class="chips" id="topModes" style="margin-top:8px"></div><div id="topList" style="margin-top:14px"></div><p class="note" style="text-align:center">Winners of completed tournaments.</p></section>
 
 <section id="refs" class="page"><button class="back" onclick="showPage('profile')">← PROFILE</button><div class="section-head" style="margin-top:8px"><h2>LEADERBOARD</h2><span>TOP REFERRALS</span></div><p class="subcopy">Players who referred the most friends.</p><div id="refList"></div><p class="note" style="text-align:center">Sample data. Real referral tracking needs a backend.</p></section>
 
@@ -262,7 +262,7 @@ nav,.bottom-nav,.bottombar{backdrop-filter:blur(12px)}.nav.active{text-shadow:0 
 
 <section id="matches" class="page"><div class="section-head"><h2>MY MATCHES</h2></div><div class="chips"><button class="chip active" onclick="matchFilter('Upcoming',this)">Upcoming</button><button class="chip" onclick="matchFilter('Live',this)">Live</button><button class="chip" onclick="matchFilter('Completed',this)">Completed</button></div><div id="matchList" style="margin-top:13px"></div></section>
 
-<section id="wallet" class="page"><div class="section-head"><h2>MY WALLET</h2></div><div class="balance" style="margin-top:0"><div><div class="muted">AVAILABLE BALANCE</div><div class="amount" id="walletBalance">₹0.00</div></div><div style="font-size:30px">💳</div></div><div class="admin-grid" style="margin-top:13px"><button onclick="walletAction('Add Money')">＋<br><b>Add Money</b></button><button onclick="walletAction('Withdraw')">↗<br><b>Withdraw</b></button></div><div class="section-head"><h2>TRANSACTION HISTORY</h2></div><div id="walletTx"></div><p class="note">Demo wallet only. No real money is collected or transferred in this prototype.</p></section>
+<section id="wallet" class="page"><div class="section-head"><h2>MY WALLET</h2></div><div class="balance" style="margin-top:0"><div><div class="muted">AVAILABLE BALANCE</div><div class="amount" id="walletBalance">₹0.00</div></div><div style="font-size:30px">💳</div></div><div class="admin-grid" style="margin-top:13px"><button onclick="walletAction('Add Money')">＋<br><b>Add Money</b></button><button onclick="walletAction('Withdraw')">↗<br><b>Withdraw</b></button></div><div class="section-head"><h2>TRANSACTION HISTORY</h2></div><div id="walletTx"></div><div id="walletReq"></div><p class="note">Add Money aur Withdraw requests admin approve karta hai. Balance server par save hota hai.</p></section>
 
 <section id="profile" class="page">
 <div class="section-head" style="margin-top:8px"><h2>MY ACCOUNT</h2><span>GD E-SPORTS</span></div>
@@ -287,7 +287,7 @@ nav,.bottom-nav,.bottombar{backdrop-filter:blur(12px)}.nav.active{text-shadow:0 
 </div><p class="note" style="text-align:center">Version 1.0 · GD E-SPORTS</p>
 </section>
 
-<section id="admin" class="page"><button class="back" onclick="showPage('profile')">← PROFILE</button><div class="section-head"><h2>ADMIN PANEL</h2><span>DEMO</span></div><p class="note">Demo admin: works inside this preview only. Data resets on refresh and there is no real admin login. A backend is needed for real use.</p><div class="admin-grid" id="adminTabs"><button onclick="createTournament()">＋<br><b>Create Tournament</b></button><button data-tab="manage" onclick="adminOpen('manage')">☷<br><b>Manage Tournaments</b></button><button data-tab="room" onclick="adminOpen('room')">🔑<br><b>Room ID &amp; Password</b></button><button data-tab="winner" onclick="adminOpen('winner')">🏆<br><b>Declare Winner</b></button><button data-tab="players" onclick="adminOpen('players')" style="grid-column:1/-1">👥<br><b>Joined Players</b></button></div><div class="section-head"><h2 id="adminTitle">MANAGE TOURNAMENTS</h2></div><div id="adminList"></div></section>
+<section id="admin" class="page"><button class="back" onclick="showPage('profile')">← PROFILE</button><div class="section-head"><h2>ADMIN PANEL</h2><span>ADMIN</span></div><p class="note">Players, wallet requests aur announcements yahan se manage hote hain.</p><div class="admin-grid" id="adminTabs"><button onclick="createTournament()">＋<br><b>Create Tournament</b></button><button data-tab="manage" onclick="adminOpen('manage')">☷<br><b>Manage Tournaments</b></button><button data-tab="room" onclick="adminOpen('room')">🔑<br><b>Room ID &amp; Password</b></button><button data-tab="winner" onclick="adminOpen('winner')">🏆<br><b>Declare Winner</b></button><button data-tab="players" onclick="adminOpen('players')" style="grid-column:1/-1">👥<br><b>Joined Players</b></button><button data-tab="wreq" onclick="adminOpen('wreq')">💰<br><b id="wreqLbl">Wallet Requests</b></button><button data-tab="ann" onclick="adminOpen('ann')">📢<br><b>Announcements</b></button></div><div class="section-head"><h2 id="adminTitle">MANAGE TOURNAMENTS</h2></div><div id="adminList"></div></section>
 </div>
 
 <nav class="bottom">
@@ -306,8 +306,8 @@ nav,.bottom-nav,.bottombar{backdrop-filter:blur(12px)}.nav.active{text-shadow:0 
 
 <div class="modal" id="avatarModal"><div class="sheet"><button class="close" onclick="closeModal('avatarModal')">✕</button><h2>PROFILE PHOTO</h2><p class="note">Apni gallery se photo chuno, ya neeche se avatar select karo.</p><label class="up-label" style="margin-top:12px">📷 CHOOSE FROM GALLERY<input type="file" accept="image/*" onchange="updateProfilePhoto(event);closeModal('avatarModal')"></label><p class="note" style="margin-top:8px">Agar gallery nahi khule to is file ko Chrome browser me kholo, ya avatar chuno.</p><div class="av-grid" id="avGrid"></div></div></div>
 <div class="modal" id="playersModal"><div class="sheet"><button class="close" onclick="closeModal('playersModal')">✕</button><h2 id="plTitle">PLAYERS</h2><p class="note">Booked slots aur unke players. Hare/laal = booked, hara = khali.</p><div id="plBoard"></div></div></div>
-<div class="modal" id="withdrawModal"><div class="sheet"><button class="close" onclick="closeModal('withdrawModal')">✕</button><h2>WITHDRAW (DEMO)</h2><p class="note">Demo only. No real money is sent. Real withdrawals need a backend and a payout service.</p><p class="subcopy">Available balance: <b id="wdBal" style="color:#ff6a73">₹0</b></p><form id="withdrawForm"><label>Amount (₹)</label><input id="wdAmt" type="number" min="1" required placeholder="e.g. 50"><label>UPI ID</label><input id="wdUpi" required placeholder="yourname@upi" autocomplete="off"><button class="redbtn" style="width:100%" type="submit">REQUEST WITHDRAWAL</button></form></div></div>
-<div class="modal" id="moneyModal"><div class="sheet"><button class="close" onclick="closeModal('moneyModal')">✕</button><h2>ADD MONEY (DEMO)</h2><p class="note">Demo credit only. No real payment happens. Real payments need a backend and a payment gateway.</p><form id="moneyForm"><label>Amount (₹)</label><input id="moneyAmt" type="number" min="1" max="10000" required placeholder="e.g. 100"><button class="redbtn" style="width:100%" type="submit">ADD DEMO BALANCE</button></form></div></div>
+<div class="modal" id="withdrawModal"><div class="sheet"><button class="close" onclick="closeModal('withdrawModal')">✕</button><h2>WITHDRAW</h2><p class="note">Request bhejte hi amount balance se hold ho jata hai. Admin reject kare to wapas aa jata hai.</p><p class="subcopy">Available balance: <b id="wdBal" style="color:#ff6a73">₹0</b></p><form id="withdrawForm"><label>Amount (₹)</label><input id="wdAmt" type="number" min="1" required placeholder="e.g. 50"><label>UPI ID</label><input id="wdUpi" required placeholder="yourname@upi" autocomplete="off"><button class="redbtn" style="width:100%" type="submit">REQUEST WITHDRAWAL</button></form></div></div>
+<div class="modal" id="moneyModal"><div class="sheet"><button class="close" onclick="closeModal('moneyModal')">✕</button><h2>ADD MONEY</h2><p class="note">Payment karne ke baad amount aur payment reference / UTR yahan bhejo. Admin check karke balance add karega.</p><p class="note" id="payInfo"></p><form id="moneyForm"><label>Amount (₹)</label><input id="moneyAmt" type="number" min="10" max="10000" required placeholder="e.g. 100"><label>Payment Reference / UTR</label><input id="moneyRef" required maxlength="60" placeholder="Payment ke baad mila reference number" autocomplete="off"><button class="redbtn" style="width:100%" type="submit">SEND REQUEST</button></form></div></div>
 <div class="modal" id="createModal"><div class="sheet"><button class="close" onclick="closeModal('createModal')">✕</button><h2>CREATE TOURNAMENT</h2><form id="createForm"><label>Tournament Name</label><input id="newName" required placeholder="e.g. CS Body 2v2 Night Cup"><label>Category / Mode</label><select id="newMode"><option>Clash Squad Body 2v2</option><option>Clash Squad Body 4v4</option><option>Clash Squad Head 2v2</option><option>Clash Squad Head 4v4</option><option>Lone Wolf Head 1v1</option><option>Lone Wolf Head 2v2</option><option>Lone Wolf Body 1v1</option><option>Lone Wolf Body 2v2</option><option>Full Map Solo</option><option>Full Map Duo</option><option>Full Map Squad</option><option>Full Map Survival</option></select><label>Entry Fee (₹)</label><input id="newEntry" type="number" min="0" value="20" required><label>Prize Pool (₹)</label><input id="newPrize" type="number" min="0" value="100" required><label>Total Slots</label><input id="newSlots" type="number" min="1" value="12" required><label>Match Date</label><input id="newDate" placeholder="e.g. 08 Dec 2026"><label>Match Time</label><input id="newTime" placeholder="e.g. 8:00 PM"><button class="redbtn" style="width:100%" type="submit">PUBLISH TOURNAMENT</button></form></div></div>
 <div class="modal" id="adminModal"><div class="sheet"><button class="close" onclick="closeModal('adminModal')">✕</button><h2>EDIT TOURNAMENT</h2><form id="editForm"><label>Tournament Name</label><input id="eName" required><label>Category / Mode</label><select id="eMode"></select><label>Entry Fee (₹)</label><input id="eEntry" type="number" min="0" required><label>Prize Pool (₹)</label><input id="ePrize" type="number" min="0" required><label>Total Slots</label><input id="eSlots" type="number" min="1" required><label>Match Date</label><input id="eDate"><label>Match Time</label><input id="eTime"><button class="redbtn" style="width:100%" type="submit">SAVE CHANGES</button></form></div></div>
 <div class="modal" id="infoModal"><div class="sheet info-sheet"><button class="close" onclick="closeModal('infoModal')">✕</button><h2>PLAYER INFO</h2><p class="subcopy" id="infoFor"></p><label>In-Game Username / Name</label><input id="infoName" maxlength="30" placeholder="Enter your Free Fire name" onkeydown="if(event.key==='Enter'){saveInfo()}"><button type="button" class="redbtn" style="width:100%;padding:14px;font-size:13px" onclick="saveInfo()">SAVE</button></div></div>
@@ -389,7 +389,7 @@ function cancelJoin(){document.getElementById('joinScreen').classList.remove('sh
 function confirmJoin(){const t=currentTournament;if(!t)return;if(joinRows.some(r=>!r.name)){jsMsg('Tap "Add info" and enter the player name for every position');return}const total=t.entry*joinRows.length;if(balance<total){jsMsg('Low balance! You need ₹'+(total-balance)+' more to join.',true);return}if(t.joined+joinRows.length>t.slots){jsMsg('Only '+(t.slots-t.joined)+' slot(s) left');return}
  balance-=total;transactions.unshift({text:'Joined '+t.name,amt:-total});
  joinedMatches.push({name:t.name,mode:t.mode,status:'Upcoming',room:'Will be announced by admin',positions:{team1:joinRows.filter(r=>r.team==='Team 1').map(r=>r.pos),team2:joinRows.filter(r=>r.team==='Team 2').map(r=>r.pos)},player:joinRows[0].name,players:joinRows.map(r=>({team:r.team,pos:r.pos,name:r.name}))});
- t.joined+=joinRows.length;document.getElementById('joinScreen').classList.remove('show');closeModal('joinModal');document.querySelectorAll('input[name=team1pos],input[name=team2pos]').forEach(x=>x.checked=false);joinRows=[];toast('Joined! ₹'+total+' paid (demo). Check My Matches.');renderHome()}
+ t.joined+=joinRows.length;document.getElementById('joinScreen').classList.remove('show');closeModal('joinModal');document.querySelectorAll('input[name=team1pos],input[name=team2pos]').forEach(x=>x.checked=false);joinRows=[];toast('Joined! ₹'+total+' paid. Check My Matches.');renderHome()}
 function walletAction(a){if(a==='Add Money'){document.getElementById('moneyModal').classList.add('show')}else if(a==='Withdraw'){document.getElementById('wdBal').textContent='₹'+balance;document.getElementById('withdrawModal').classList.add('show')}}
 document.getElementById('moneyForm').onsubmit=e=>{e.preventDefault();const v=+document.getElementById('moneyAmt').value;if(!(v>0))return;balance+=v;transactions.unshift({text:'Demo money added',amt:v});closeModal('moneyModal');document.getElementById('moneyAmt').value='';toast('₹'+v+' demo balance added');renderHome();if(document.getElementById('joinScreen').classList.contains('show')){renderJoinScreen();document.getElementById('jsMsg').style.display='none'}};
 document.getElementById('withdrawForm').onsubmit=e=>{e.preventDefault();const v=+document.getElementById('wdAmt').value,u=document.getElementById('wdUpi').value.trim();if(!(v>0)){toast('Enter a valid amount');return}if(!/^[\w.\-]{2,}@[\w]{2,}$/.test(u)){toast('Enter a valid UPI ID, e.g. name@upi');return}if(v>balance){toast('Low balance. You can withdraw up to ₹'+balance);return}balance-=v;transactions.unshift({text:'Withdrawal requested (demo) · '+u,amt:-v});closeModal('withdrawModal');document.getElementById('wdAmt').value='';toast('Withdrawal request of ₹'+v+' submitted (demo)');renderHome()};
@@ -727,14 +727,29 @@ const tl=document.querySelector('.home-topline');if(tl){tl.classList.add('topbar
     const t = currentTournament, U = window.GD.U; if (!t || !U) return;
     const rows = joinRows.map(r => ({ team: r.team, pos: r.pos, name: r.name }));
     if (rows.some(r => !r.name) || balance < t.entry * rows.length || t.joined + rows.length > t.slots) { _cf(); return }
+    let newBal = null;
     try {
       await DB.runTransaction(async tx => {
         const ref = C.doc(String(t.id)), s = await tx.get(ref), d = s.data() || {}, cur = d.booked || [];
         if (rows.some(r => cur.some(b => b.team === r.team && b.pos === r.pos))) throw new Error('taken');
+        if ((d.joined || 0) + rows.length > (d.slots || 0)) throw new Error('full');
+        const cost = (+d.entry || 0) * rows.length;
+        if (cost > 0) {
+          const wref = DB.collection('wallets').doc(U.uid), ws = await tx.get(wref), bal = ws.exists ? (+ws.data().balance || 0) : 0;
+          if (bal < cost) throw new Error('lowbal');
+          newBal = bal - cost;
+          tx.update(wref, { balance: newBal, updatedAt: firebase.firestore.FieldValue.serverTimestamp(), tgt: String(t.id) });
+          tx.set(DB.collection('txns').doc(), { uid: U.uid, text: 'Joined ' + (d.name || t.name), amt: -cost, kind: 'join', at: firebase.firestore.FieldValue.serverTimestamp() });
+        }
         tx.update(ref, { booked: cur.concat(rows.map(r => ({ ...r, uid: U.uid }))), joined: (d.joined || 0) + rows.length });
       });
-    } catch (x) { backToPositions(); markSlots(t); toast(x.message === 'taken' ? 'Ye slot kisi aur ne book kar liya. Dusra slot chuno.' : 'Booking fail: ' + (x.code || x.message)); return }
+    } catch (x) {
+      backToPositions(); markSlots(t);
+      const m = x.message === 'taken' ? 'Ye slot kisi aur ne book kar liya. Dusra slot chuno.' : x.message === 'full' ? 'Slots full ho gaye.' : x.message === 'lowbal' ? 'Balance kam hai. Pehle Add Money karo.' : 'Booking fail: ' + (x.code || x.message);
+      toast(m); return;
+    }
     t.booked = bk(t).filter(b => !rows.some(r => r.team === b.team && r.pos === b.pos)); t.joined -= 0; _cf();
+    if (newBal !== null && window.GD.wSet) window.GD.wSet(newBal);
   };
 })();
 </script>
@@ -840,7 +855,7 @@ const tl=document.querySelector('.home-topline');if(tl){tl.classList.add('topbar
     const tabs = $('adminTabs');
     if (tabs && !tabs.querySelector('[data-tab="users"]')) tabs.insertAdjacentHTML('beforeend', '<button data-tab="users" onclick="adminOpen(\'users\')" style="grid-column:1/-1">🧑‍🤝‍🧑<br><b>Players List (Ban / Unban)</b></button>');
     UC.onSnapshot(s => {
-      allUsers = s.docs.map(d => ({ uid: d.id, ...d.data() }));
+      allUsers = s.docs.map(d => ({ uid: d.id, ...d.data() })); GD.allUsers = allUsers;
       if ($('admin').classList.contains('active') && adminTab === 'users') renderUsersTab();
     }, x => toast('Players load fail: ' + (x.code || x.message)));
   }
@@ -885,6 +900,255 @@ const tl=document.querySelector('.home-topline');if(tl){tl.classList.add('topbar
   };
   const _ra = renderAdmin;
   renderAdmin = function () { if (adminTab === 'users') renderUsersTab(); else _ra() };
+})();
+</script>
+<script id="gd-part5-wallet-results">
+/* =====================================================================
+   PART 5 : WALLET (server balance, add/withdraw requests, admin approve)
+   PART 6 : RESULTS (winner, kills, prize history) + ANNOUNCEMENTS
+   ===================================================================== */
+(function () {
+  if (typeof firebase === 'undefined' || !firebase.apps.length) return;
+  const $ = id => document.getElementById(id), GD = window.GD, DB = firebase.firestore();
+  const TS = () => firebase.firestore.FieldValue.serverTimestamp();
+  const WC = DB.collection('wallets'), RC = DB.collection('requests'), XC = DB.collection('txns'), AC = DB.collection('announcements'), RES = DB.collection('results');
+  const PAY_INFO = '';   /* yahan apna payment instruction likh sakte ho, jaise: "UPI: name@upi par bhejo" */
+  const W = { balance: 0 };
+  let started = null, txns = [], reqs = [], anns = [], armedKey = null, armTimer = null;
+
+  const ms = t => (t && t.toMillis) ? t.toMillis() : Date.now();
+  const fmtDT = t => { try { const d = t && t.toDate ? t.toDate() : new Date(); return d.toLocaleString('en-IN', { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) } catch (e) { return '' } };
+  const myName = () => { const p = GD.profile; return ((p && (p.ffName || p.name)) || (GD.U && GD.U.displayName) || '').slice(0, 30) };
+  const hl = tab => document.querySelectorAll('#adminTabs [data-tab]').forEach(b => b.style.borderColor = b.dataset.tab === tab ? '#f12d3b' : '');
+  const SC = { pending: '#f5c542', approved: '#64e39a', rejected: '#ff6a73' };
+  function tapTwice(k) {
+    if (armedKey === k) { armedKey = null; return true }
+    armedKey = k; clearTimeout(armTimer);
+    armTimer = setTimeout(() => { armedKey = null; if (adminTab === 'wreq' || adminTab === 'ann') renderAdmin() }, 4000);
+    renderAdmin(); return false;
+  }
+
+  /* ---------- shared state helpers ---------- */
+  GD.wSet = nb => { W.balance = nb; balance = nb; renderHome() };
+
+  /* ---------- Step 5: wallet UI ---------- */
+  renderTx = function () {
+    const el = $('walletTx'); if (!el) return;
+    const arr = txns.slice().sort((a, b) => ms(b.at) - ms(a.at)).slice(0, 40);
+    el.innerHTML = arr.length ? arr.map(x => '<div class="category-card"><div style="flex:1"><b>' + esc(x.text) + '</b><small>' + fmtDT(x.at) + '</small></div><b style="color:' + (x.amt < 0 ? '#ff6a73' : '#6be08a') + '">' + (x.amt < 0 ? '-' : '+') + '₹' + Math.abs(x.amt) + '</b></div>').join('') : '<div class="empty">No transactions yet.</div>';
+    renderReqList();
+  };
+  function renderReqList() {
+    const el = $('walletReq'); if (!el) return;
+    const me = GD.U && GD.U.uid;
+    const mine = reqs.filter(r => r.uid === me).sort((a, b) => ms(b.createdAt) - ms(a.createdAt)).slice(0, 10);
+    el.innerHTML = mine.length ? '<div class="section-head"><h2>MY REQUESTS</h2></div>' + mine.map(r => '<div class="category-card"><div style="flex:1"><b>' + (r.type === 'add' ? 'Add Money' : 'Withdraw') + ' ₹' + r.amount + '</b><small>' + fmtDT(r.createdAt) + '</small></div><b style="color:' + (SC[r.status] || '#aaa') + ';font-size:11px">' + esc(String(r.status).toUpperCase()) + '</b></div>').join('') : '';
+  }
+  const pi = $('payInfo'); if (pi) pi.textContent = PAY_INFO;
+
+  $('moneyForm').onsubmit = async e => {
+    if (e && e.preventDefault) e.preventDefault();
+    const v = Math.floor(+$('moneyAmt').value), ref = $('moneyRef').value.trim().slice(0, 60);
+    if (!GD.U) { toast('Pehle login karo'); return }
+    if (GD.profile && GD.profile.banned) { toast('Aapka account ban hai.'); return }
+    if (!(v >= 10 && v <= 10000)) { toast('Amount 10 se 10000 ke beech daalo'); return }
+    if (ref.length < 6) { toast('Payment reference / UTR daalo (kam se kam 6 akshar)'); return }
+    try {
+      await RC.add({ uid: GD.U.uid, name: myName(), type: 'add', amount: v, ref: ref, status: 'pending', createdAt: TS() });
+      closeModal('moneyModal'); $('moneyAmt').value = ''; $('moneyRef').value = '';
+      toast('Request bhej di. Admin approve karega.');
+    } catch (x) { toast('Request fail: ' + (x.code || x.message)) }
+  };
+
+  $('withdrawForm').onsubmit = async e => {
+    if (e && e.preventDefault) e.preventDefault();
+    const v = Math.floor(+$('wdAmt').value), upi = $('wdUpi').value.trim();
+    if (!GD.U) { toast('Pehle login karo'); return }
+    if (GD.profile && GD.profile.banned) { toast('Aapka account ban hai.'); return }
+    if (!(v >= 10)) { toast('Kam se kam ₹10 withdraw kar sakte ho'); return }
+    if (!/^[\w.\-]{2,}@[\w]{2,}$/.test(upi)) { toast('Sahi UPI ID daalo, jaise name@upi'); return }
+    if (v > balance) { toast('Balance kam hai. Zyada se zyada ₹' + balance + ' nikal sakte ho.'); return }
+    const rref = RC.doc(), uid = GD.U.uid;
+    try {
+      let nb = 0;
+      await DB.runTransaction(async tx => {
+        const wref = WC.doc(uid), ws = await tx.get(wref), bal = ws.exists ? (+ws.data().balance || 0) : 0;
+        if (bal < v) throw new Error('lowbal');
+        nb = bal - v;
+        tx.update(wref, { balance: nb, updatedAt: TS(), tgt: rref.id });
+        tx.set(rref, { uid: uid, name: myName(), type: 'withdraw', amount: v, ref: upi.slice(0, 60), status: 'pending', createdAt: TS() });
+        tx.set(XC.doc(), { uid: uid, text: 'Withdraw request', amt: -v, kind: 'withdraw', at: TS() });
+      });
+      GD.wSet(nb);
+      closeModal('withdrawModal'); $('wdAmt').value = ''; $('wdUpi').value = '';
+      toast('Request bhej di. Amount hold par hai.');
+    } catch (x) { toast(x.message === 'lowbal' ? 'Balance kam hai' : 'Withdraw fail: ' + (x.code || x.message)) }
+  };
+
+  /* ---------- My Matches from Firestore (so it survives refresh) ---------- */
+  function rebuildMatches() {
+    const mine = [];
+    (tournaments || []).forEach(t => {
+      const rows = (t.booked || []).filter(b => b.mine); if (!rows.length) return;
+      mine.push({ name: t.name, mode: t.mode, status: 'Upcoming', room: '', positions: { team1: rows.filter(r => r.team === 'Team 1').map(r => r.pos), team2: rows.filter(r => r.team === 'Team 2').map(r => r.pos) }, player: rows[0].name, players: rows.map(r => ({ team: r.team, pos: r.pos, name: r.name })) });
+    });
+    joinedMatches = mine;
+  }
+  const _rh = renderHome; renderHome = function () { rebuildMatches(); _rh() };
+  const _rm = renderMatches; renderMatches = function (f) { rebuildMatches(); _rm(f) };
+
+  /* ---------- Step 6: results ---------- */
+  seedBoard = function () { return [] };
+  const _rt = renderTop;
+  renderTop = function () { _rt(); const l = $('topList'); if (l && !l.innerHTML.trim()) l.innerHTML = '<div class="empty">Abhi koi result nahi. Pehla tournament khatam hone ke baad winners yahan dikhenge.</div>' };
+
+  async function recordResult(t, name, kills) {
+    const key = name.trim().toLowerCase(), row = (t.booked || []).find(b => String(b.name || '').trim().toLowerCase() === key);
+    const uid = row ? row.uid : null, prize = +t.prize || 0, pay = !!(uid && prize > 0);
+    try {
+      await DB.runTransaction(async tx => {
+        const rref = RES.doc(String(t.id)), rs = await tx.get(rref);
+        if (rs.exists) throw new Error('already');
+        let wref = null, ws = null;
+        if (pay) { wref = WC.doc(uid); ws = await tx.get(wref) }
+        tx.set(rref, { tid: t.id, tName: t.name, mode: t.mode, player: name, uid: uid || null, kills: kills, prize: prize, credited: pay, at: TS() });
+        if (pay) {
+          const bal = ws.exists ? (+ws.data().balance || 0) : 0, d = { balance: bal + prize, updatedAt: TS(), tgt: 'admin' };
+          if (ws.exists) tx.update(wref, d); else tx.set(wref, d);
+          tx.set(XC.doc(), { uid: uid, text: 'Prize: ' + t.name, amt: prize, kind: 'prize', at: TS() });
+        }
+      });
+      toast(pay ? 'Result save hua. ₹' + prize + ' prize winner ke wallet mein gaya.' : 'Result save hua. Winner naam kisi booking se match nahi hua, prize wallet mein nahi gaya.');
+    } catch (x) { toast(x.message === 'already' ? 'Is tournament ka result pehle se saved hai' : 'Result save fail: ' + (x.code || x.message)) }
+  }
+  const _dw = declareWinner;
+  declareWinner = function (id) {
+    const t = tById(id), n = (($('wn' + id) || {}).value || '').trim(), k = +(($('wk' + id) || {}).value) || 0;
+    if (!t || t.winner || !n) { _dw(id); return }
+    _dw(id);
+    if (t.winner) recordResult(t, n, k);
+  };
+
+  /* ---------- Step 6: announcements ---------- */
+  if (!$('annModal')) document.body.insertAdjacentHTML('beforeend', '<div class="modal" id="annModal"><div class="sheet"><button class="close" onclick="closeModal(\'annModal\')">✕</button><h2>ANNOUNCEMENTS</h2><div id="annList" style="margin-top:12px"></div></div></div>');
+  function dot() {
+    const b = document.querySelector('.home-icons button'); if (!b) return;
+    b.onclick = window.gdOpenAnn; b.style.position = 'relative';
+    let seen = 0; try { seen = +localStorage.getItem('gd_ann_seen') || 0 } catch (e) {}
+    const unread = anns[0] && ms(anns[0].at) > seen; let d = b.querySelector('.gdDot');
+    if (unread && !d) { d = document.createElement('i'); d.className = 'gdDot'; d.style.cssText = 'position:absolute;top:6px;right:6px;width:9px;height:9px;border-radius:50%;background:#f12d3b;border:2px solid #111516'; b.appendChild(d) }
+    else if (!unread && d) d.remove();
+  }
+  window.gdOpenAnn = () => { $('annModal').classList.add('show'); try { if (anns[0]) localStorage.setItem('gd_ann_seen', String(ms(anns[0].at))) } catch (e) {} dot() };
+  function renderAnn() {
+    const a = anns[0], box = $('annBox');
+    if (box) box.innerHTML = a ? '<div class="category-card" style="margin-top:12px;align-items:flex-start;cursor:pointer" onclick="gdOpenAnn()"><div class="cat-icon">📢</div><div style="flex:1;min-width:0"><b>' + esc(a.title) + '</b><small style="white-space:normal">' + esc(String(a.body || '').slice(0, 110)) + '</small></div></div>' : '';
+    const L = $('annList');
+    if (L) L.innerHTML = anns.length ? anns.slice(0, 30).map(x => '<div class="category-card" style="align-items:flex-start"><div style="flex:1;min-width:0"><b>' + esc(x.title) + '</b><small style="white-space:normal">' + esc(x.body || '') + '</small><small>' + fmtDT(x.at) + '</small></div></div>').join('') : '<div class="empty">Abhi koi announcement nahi.</div>';
+    dot();
+  }
+
+  /* ---------- admin tabs ---------- */
+  function playersHtml() {
+    const us = GD.allUsers || [];
+    return tournaments.map(t => {
+      const rows = t.booked || [];
+      return '<div class="tournament adm-box"><h3>' + esc(t.name) + '</h3><p class="subcopy" style="margin:0 0 8px">' + esc(t.mode) + ' · ' + rows.length + ' booked</p>' +
+        (rows.length ? rows.map(r => { const u = us.find(x => x.uid === r.uid); return '<div class="muted" style="margin:5px 0">' + esc(r.team) + ' · ' + esc(r.pos) + ' · <b style="color:#fff">' + esc(r.name) + '</b>' + (u && u.ffUid ? ' · 🎮 ' + esc(u.ffUid) : '') + '</div>' }).join('') : '<div class="muted">Koi booking nahi</div>') + '</div>';
+    }).join('') || '<div class="empty">Koi tournament nahi.</div>';
+  }
+  function updWreqLbl() { const l = $('wreqLbl'), n = reqs.filter(r => r.status === 'pending').length; if (l) l.textContent = 'Wallet Requests' + (n ? ' (' + n + ')' : '') }
+  function renderWreq() {
+    $('adminTitle').textContent = 'WALLET REQUESTS'; hl('wreq');
+    const us = GD.allUsers || [];
+    const pend = reqs.filter(r => r.status === 'pending').sort((a, b) => ms(a.createdAt) - ms(b.createdAt));
+    const done = reqs.filter(r => r.status !== 'pending').sort((a, b) => ms(b.createdAt) - ms(a.createdAt)).slice(0, 15);
+    const card = r => {
+      const u = us.find(x => x.uid === r.uid), isAdd = r.type === 'add', p = r.status === 'pending';
+      return '<div class="tournament adm-box"><div style="display:flex;justify-content:space-between;align-items:center"><b>' + (isAdd ? '➕ Add Money' : '↗ Withdraw') + ' ₹' + r.amount + '</b><span style="color:' + (SC[r.status] || '#aaa') + ';font-size:10px;font-weight:900">' + esc(String(r.status).toUpperCase()) + '</span></div>' +
+        '<p class="subcopy" style="margin:6px 0 2px">👤 ' + esc(r.name || '—') + (u && u.ffUid ? ' · 🎮 ' + esc(u.ffUid) : '') + '</p>' +
+        '<p class="subcopy" style="margin:0 0 6px">' + (isAdd ? 'Ref / UTR: ' : 'UPI: ') + '<b style="color:#fff">' + esc(r.ref) + '</b> · ' + fmtDT(r.createdAt) + '</p>' +
+        (p ? (isAdd ? '' : '<p class="note" style="margin:0 0 8px">Approve se pehle is UPI par payment khud bhej do. Reject karoge to amount player ko wapas mil jayega.</p>') +
+          '<div style="display:flex;gap:8px"><button class="redbtn" style="flex:1;background:#1f7a45" onclick="gdReq(\'' + r.id + '\',\'a\')">' + (armedKey === r.id + 'a' ? 'TAP AGAIN' : 'APPROVE') + '</button><button class="redbtn" style="flex:1" onclick="gdReq(\'' + r.id + '\',\'r\')">' + (armedKey === r.id + 'r' ? 'TAP AGAIN' : 'REJECT') + '</button></div>' : '') + '</div>';
+    };
+    $('adminList').innerHTML = (pend.length ? pend.map(card).join('') : '<div class="empty">Koi pending request nahi.</div>') + (done.length ? '<div class="section-head"><h2>PICHHLI REQUESTS</h2></div>' + done.map(card).join('') : '');
+    updWreqLbl();
+  }
+  window.gdReq = async (rid, act) => {
+    if (!GD.isAdmin) return;
+    const approve = act === 'a';
+    if (!tapTwice(rid + act)) return;
+    try {
+      let msg = '';
+      await DB.runTransaction(async tx => {
+        const rref = RC.doc(rid), rs = await tx.get(rref);
+        if (!rs.exists) throw new Error('gone');
+        const r = rs.data(); if (r.status !== 'pending') throw new Error('done');
+        const credit = (r.type === 'add' && approve) || (r.type === 'withdraw' && !approve);
+        let wref = null, ws = null;
+        if (credit) { wref = WC.doc(r.uid); ws = await tx.get(wref) }
+        tx.update(rref, { status: approve ? 'approved' : 'rejected', decidedAt: TS(), decidedBy: GD.U.uid });
+        if (credit) {
+          const bal = ws.exists ? (+ws.data().balance || 0) : 0, d = { balance: bal + r.amount, updatedAt: TS(), tgt: 'admin' };
+          if (ws.exists) tx.update(wref, d); else tx.set(wref, d);
+          tx.set(XC.doc(), { uid: r.uid, text: r.type === 'add' ? 'Money added' : 'Withdraw refunded', amt: r.amount, kind: 'credit', at: TS() });
+        }
+        msg = approve ? (r.type === 'add' ? '₹' + r.amount + ' player ke wallet mein add ho gaye' : 'Withdraw approve hua') : (r.type === 'withdraw' ? 'Reject hua, ₹' + r.amount + ' player ko wapas mile' : 'Request reject hui');
+      });
+      toast(msg);
+    } catch (x) { toast(x.message === 'done' ? 'Ye request pehle hi process ho chuki hai' : 'Fail: ' + (x.code || x.message)) }
+  };
+  function renderAnnTab() {
+    $('adminTitle').textContent = 'ANNOUNCEMENTS'; hl('ann');
+    if (!$('annT')) $('adminList').innerHTML = '<label>Title</label><input id="annT" maxlength="80" placeholder="e.g. Aaj raat 8 baje match"><label>Message</label><textarea id="annB" maxlength="500" rows="3" placeholder="Message likho" style="width:100%;background:#101415;border:1px solid #343b3d;border-radius:10px;padding:13px;color:white;margin:6px 0 12px;outline:none;font:inherit"></textarea><button class="redbtn" style="width:100%" onclick="gdAnnPost()">POST ANNOUNCEMENT</button><div id="annAdminList" style="margin-top:16px"></div>';
+    $('annAdminList').innerHTML = anns.length ? anns.map(a => '<div class="category-card" style="align-items:flex-start"><div style="flex:1;min-width:0"><b>' + esc(a.title) + '</b><small style="white-space:normal">' + esc(a.body || '') + '</small><small>' + fmtDT(a.at) + '</small></div><button class="redbtn" onclick="gdAnnDel(\'' + a.id + '\')">' + (armedKey === 'del' + a.id ? 'TAP AGAIN' : 'DELETE') + '</button></div>').join('') : '<div class="empty">Abhi koi announcement nahi.</div>';
+  }
+  window.gdAnnPost = async () => {
+    if (!GD.isAdmin) return;
+    const t = $('annT').value.trim(), b = $('annB').value.trim();
+    if (t.length < 2) { toast('Title daalo'); return }
+    try { await AC.add({ title: t.slice(0, 80), body: b.slice(0, 500), at: TS(), by: GD.U.uid }); $('annT').value = ''; $('annB').value = ''; toast('Announcement post ho gayi') }
+    catch (x) { toast('Fail: ' + (x.code || x.message)) }
+  };
+  window.gdAnnDel = async id => {
+    if (!GD.isAdmin || !tapTwice('del' + id)) return;
+    try { await AC.doc(id).delete(); toast('Announcement delete ho gayi') } catch (x) { toast('Fail: ' + (x.code || x.message)) }
+  };
+  const _ra = renderAdmin;
+  renderAdmin = function () {
+    if (adminTab === 'wreq') renderWreq();
+    else if (adminTab === 'ann') renderAnnTab();
+    else { _ra(); if (adminTab === 'players') $('adminList').innerHTML = playersHtml() }
+  };
+
+  /* ---------- start everything after login ---------- */
+  async function start5(u) {
+    if (started === u.uid) return; started = u.uid;
+    try { const ref = WC.doc(u.uid), s = await ref.get(); if (!s.exists) await ref.set({ balance: 0, updatedAt: TS() }) }
+    catch (x) { toast('Wallet setup fail: ' + (x.code || x.message)) }
+    const err = n => x => toast(n + ' load fail: ' + (x.code || x.message));
+    WC.doc(u.uid).onSnapshot(s => {
+      W.balance = s.exists ? (+s.data().balance || 0) : 0; balance = W.balance; renderHome();
+      const js = $('joinScreen'); if (js && js.classList.contains('show')) renderJoinScreen();
+    }, err('Wallet'));
+    XC.where('uid', '==', u.uid).onSnapshot(s => { txns = s.docs.map(d => d.data()); renderTx() }, err('History'));
+    (GD.isAdmin ? RC : RC.where('uid', '==', u.uid)).onSnapshot(s => {
+      reqs = s.docs.map(d => ({ id: d.id, ...d.data() })); renderReqList(); updWreqLbl();
+      if (GD.isAdmin && $('admin').classList.contains('active') && adminTab === 'wreq') renderWreq();
+    }, err('Requests'));
+    AC.onSnapshot(s => {
+      anns = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => ms(b.at) - ms(a.at)); renderAnn();
+      if (GD.isAdmin && $('admin').classList.contains('active') && adminTab === 'ann') renderAnnTab();
+    }, err('Announcements'));
+    RES.onSnapshot(s => {
+      results.length = 0; myWon = 0; myKills = 0;
+      s.docs.forEach(d => { const r = d.data(); results.push({ mode: r.mode, player: r.player, kills: r.kills || 0, prize: r.prize || 0, uid: r.uid || null }); if (r.uid && r.uid === u.uid) { myWon += r.prize || 0; myKills += r.kills || 0 } });
+      if ($('top').classList.contains('active')) renderTop();
+      renderHome();
+    }, err('Results'));
+  }
+  const _ou = GD.onUser; GD.onUser = u => { _ou(u); if (u) start5(u) };
+  if (GD.U) start5(GD.U);
 })();
 </script>
 </body>
